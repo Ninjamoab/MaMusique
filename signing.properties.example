@@ -1,0 +1,4 @@
+storeFile=/absolute/path/ma-musique-release.jks
+storePassword=CHANGE_ME
+keyAlias=mamusique
+keyPassword=CHANGE_ME
