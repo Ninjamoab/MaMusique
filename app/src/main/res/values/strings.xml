@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MaMusique</string>
+    <string name="notification_channel_name">Lecture musicale</string>
+    <string name="notification_channel_description">Contrôles de lecture de MaMusique</string>
+</resources>
