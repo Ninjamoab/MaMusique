@@ -34,8 +34,8 @@ Le service et l'interface partagent le même processus et le même `AppContainer
 | `player` | Service Media3, connexion contrôleur, mapping MediaItem, fondu, égaliseur et sommeil. |
 | `ui` | ViewModel, navigation et état global de l'écran. |
 | `ui/screens` | Bibliothèque, playlists, lecteur, réglages et permission. |
-| `ui/components` | Pochettes, lignes de titres, listes paginées et mini-player. |
-| `ui/theme` | Schémas de couleurs Material 3 et couleurs dynamiques. |
+| `ui/components` | Composants Vibe réutilisables, pochettes, lignes de titres, listes paginées et mini-player. |
+| `ui/theme` | Palette Vibe sombre/claire, formes, typographie Material 3 et couleurs dynamiques facultatives. |
 | `util` | Formatage et génération déterministe du mix quotidien. |
 
 ## Bibliothèque et permissions

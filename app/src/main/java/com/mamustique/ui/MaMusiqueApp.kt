@@ -1,20 +1,19 @@
 package com.mamustique.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.QueueMusic
 import androidx.compose.material.icons.filled.LibraryMusic
 import androidx.compose.material.icons.filled.PlayCircle
-import androidx.compose.material.icons.automirrored.filled.QueueMusic
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -23,8 +22,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mamustique.ui.components.MiniPlayer
+import com.mamustique.ui.components.VibeNavigationBar
+import com.mamustique.ui.components.VibeNavigationDestination
 import com.mamustique.ui.screens.LibraryScreen
 import com.mamustique.ui.screens.PlayerScreen
 import com.mamustique.ui.screens.PlaylistsScreen
@@ -43,6 +45,14 @@ fun MaMusiqueApp(viewModel: AppViewModel) {
     val message by viewModel.message.collectAsStateWithLifecycle()
     var selectedTab by rememberSaveable { mutableIntStateOf(0) }
     val snackbarHostState = remember { SnackbarHostState() }
+    val destinations = remember {
+        listOf(
+            VibeNavigationDestination("Bibliothèque", Icons.Filled.LibraryMusic),
+            VibeNavigationDestination("Playlists", Icons.AutoMirrored.Filled.QueueMusic),
+            VibeNavigationDestination("Lecteur", Icons.Filled.PlayCircle),
+            VibeNavigationDestination("Réglages", Icons.Filled.Settings),
+        )
+    }
 
     LaunchedEffect(message) {
         message?.let {
@@ -52,9 +62,11 @@ fun MaMusiqueApp(viewModel: AppViewModel) {
     }
 
     Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
+        contentColor = MaterialTheme.colorScheme.onBackground,
         snackbarHost = { SnackbarHost(snackbarHostState) },
         bottomBar = {
-            Column {
+            Column(modifier = Modifier.background(MaterialTheme.colorScheme.background)) {
                 if (playerState.currentTrack != null && selectedTab != 2) {
                     MiniPlayer(
                         state = playerState,
@@ -62,28 +74,18 @@ fun MaMusiqueApp(viewModel: AppViewModel) {
                         onTogglePlay = viewModel::togglePlay,
                         onNext = viewModel::playNext,
                         onPrevious = viewModel::playPrevious,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
                     )
                 }
-                NavigationBar {
-                    val destinations = listOf(
-                        Triple("Bibliothèque", Icons.Filled.LibraryMusic, 0),
-                        Triple("Playlists", Icons.AutoMirrored.Filled.QueueMusic, 1),
-                        Triple("Lecteur", Icons.Filled.PlayCircle, 2),
-                        Triple("Réglages", Icons.Filled.Settings, 3),
-                    )
-                    destinations.forEach { (label, icon, index) ->
-                        NavigationBarItem(
-                            selected = selectedTab == index,
-                            onClick = { selectedTab = index },
-                            icon = { Icon(icon, contentDescription = label) },
-                            label = { Text(label) },
-                        )
-                    }
-                }
+                VibeNavigationBar(
+                    destinations = destinations,
+                    selectedIndex = selectedTab,
+                    onSelect = { selectedTab = it },
+                )
             }
         },
     ) { innerPadding ->
-        Box(modifier = Modifier.padding(innerPadding)) {
+        Box(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
             when (selectedTab) {
                 0 -> LibraryScreen(
                     tracks = tracks,

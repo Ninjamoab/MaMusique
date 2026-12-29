@@ -54,7 +54,10 @@ Ces tests nécessitent un appareil physique ou un émulateur avec fichiers audio
 
 ## Thème et accessibilité
 
-- [ ] Thème sombre, clair et système.
+- [ ] Vérifier la palette Vibe sombre par défaut, puis les thèmes clair et système.
+- [ ] Vérifier que les titres des en-têtes ne sont pas tronqués sur un petit écran.
+- [ ] Faire défiler tout l'écran Lecteur, des contrôles jusqu'au dernier titre de la file.
 - [ ] Couleurs dynamiques sur Android 12+ et repli sur Android 8–11.
 - [ ] Rotation, changement de langue et grands affichages.
 - [ ] TalkBack sur les boutons play/pause, suivant, précédent et menus des titres.
+- [ ] Vérifier le contraste des textes secondaires et la taille des zones tactiles.

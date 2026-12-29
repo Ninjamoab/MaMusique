@@ -49,7 +49,7 @@ class SettingsRepository(context: Context) {
             AppSettings(
                 theme = runCatching { AppTheme.valueOf(preferences[themeKey] ?: AppTheme.DARK.name) }
                     .getOrDefault(AppTheme.DARK),
-                dynamicColors = preferences[dynamicColorsKey] ?: true,
+                dynamicColors = preferences[dynamicColorsKey] ?: false,
                 crossfadeMs = (preferences[crossfadeKey] ?: 0).coerceIn(0, 10_000),
                 playbackSpeed = (preferences[speedKey] ?: 1.0f).coerceIn(0.5f, 2.0f),
                 equalizer = EqualizerSettings(

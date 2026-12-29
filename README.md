@@ -17,7 +17,8 @@ Lecteur Android de musique **100 % locale**, sans compte, sans publicité, sans 
 - Historique local, titres les plus joués et mix quotidien de 30 titres basé sur les 30 derniers jours.
 - Égaliseur Android cinq bandes avec presets Rock, Pop, Jazz, Classique, Bass Boost, Voix et Électro.
 - Minuterie d'arrêt 15/30/60 minutes ou à la fin du titre, gérée par le service.
-- Material 3, thème sombre par défaut, thème clair/système et couleurs dynamiques Android 12+.
+- Material 3 avec système visuel Vibe : interface sombre violette, boutons arrondis, cartes bordées et typographie monospace pour les commandes.
+- Thème sombre Vibe par défaut, thème clair/système et couleurs dynamiques Android 12+ facultatives, désactivées par défaut.
 - Listes `LazyColumn` avec chargement progressif par groupes de 100 titres.
 - Pause sur perte du focus audio (appel téléphonique) et sur débranchement des écouteurs.
 - Passage au titre suivant lorsqu'un fichier est illisible, avec message d'erreur dans l'interface.
@@ -157,6 +158,6 @@ Le détail des flux et des choix techniques est dans [docs/ARCHITECTURE.md](docs
 ./gradlew :app:assembleDebug
 ```
 
-Les tests unitaires couvrent le générateur de mix, les formats de durée/bitrate/vitesse, les labels de qualité et la contrainte des cinq bandes. Les tests instrumentés sur appareil restent nécessaires pour valider MediaStore, la notification, le focus audio et l'égaliseur du modèle Oppo utilisé.
+Les tests unitaires couvrent le générateur de mix, les formats de durée/bitrate/vitesse, les labels de qualité, la contrainte des cinq bandes et la palette Vibe sombre activée par défaut. Les tests instrumentés sur appareil restent nécessaires pour valider MediaStore, la notification, le focus audio, l'égaliseur et le rendu visuel sur le modèle Oppo utilisé.
 
-Dernière validation avec JDK 17 et SDK 35 : **9 tests réussis**, `lintDebug` avec **0 erreur**, `assembleDebug` et `assembleRelease` réussis. L'APK debug a été vérifié avec `apksigner` et `aapt` : `minSdk 26`, `targetSdk 35`, signature debug valide et aucune permission `INTERNET`/`ACCESS_NETWORK_STATE`. Les 48 avertissements lint restants concernent les versions de dépendances épinglées, deux ressources de notification non utilisées et l'export requis par Media3 pour les contrôleurs système.
+Dernière validation de la version 1.1.0 avec JDK 17 et SDK 35 : **10 tests réussis**, `lintDebug` avec **0 erreur**, `assembleDebug` et `assembleRelease` réussis. L'APK debug `versionCode 2` a été vérifié avec `apksigner` et `aapt` : `minSdk 26`, `targetSdk 35`, signature debug valide et aucune permission `INTERNET`/`ACCESS_NETWORK_STATE`. Les 48 avertissements lint restants concernent les versions de dépendances épinglées, deux ressources de notification non utilisées et l'export requis par Media3 pour les contrôleurs système.

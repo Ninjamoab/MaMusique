@@ -24,7 +24,7 @@ data class EqualizerSettings(
 
 data class AppSettings(
     val theme: AppTheme = AppTheme.DARK,
-    val dynamicColors: Boolean = true,
+    val dynamicColors: Boolean = false,
     val crossfadeMs: Int = 0,
     val playbackSpeed: Float = 1.0f,
     val equalizer: EqualizerSettings = EqualizerSettings(),
